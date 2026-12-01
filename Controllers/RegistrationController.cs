@@ -33,21 +33,13 @@ namespace AuthAPI.Controllers
             }
 
             var existingUser = await _context.Users
-                .FirstOrDefaultAsync(u => u.userEmail == request.userEmail);
+                .FirstOrDefaultAsync(u => u.userEmail == request.userEmail || u.userName == request.userName);
 
             if (existingUser != null)
             {
                 return Conflict(new
                 {
-                    message = "A user with this email already exists."
-                });
-            }
-
-            if (existingUser?.userName == request.userName)
-            {
-                return Conflict(new
-                {
-                    message = "A user with this username already exists."
+                    message = "A user with this email or username already exists."
                 });
             }
 
